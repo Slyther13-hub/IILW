@@ -40,6 +40,26 @@ button{cursor:pointer}
 <strong>BASIC 4 • STAGE 1: VERY EASY</strong>
 </header>
 <main>
+<section class="card hidden" id="game">
+<h2 style="text-align:center">BASIC 4 SUBJECTS</h2>
+<p style="text-align:center">Choose a subject to begin learning.</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+<button onclick="chooseSubject('Mathematics')">🔢 Mathematics</button>
+
+<button onclick="chooseSubject('English Language')">📖 English</button>
+
+<button onclick="chooseSubject('Science')">🔬 Science</button>
+
+<button onclick="chooseSubject('Computing')">💻 Computing</button>
+
+<button onclick="chooseSubject('Social Studies')">🌍 Social Studies</button>
+
+<button onclick="chooseSubject('Creative Arts')">🎨 Creative Arts</button>
+
+</div>
+</section>
 <section class="card" id="game">
 <div class="info">
 <span class="tag" id="number">Question 1 of 5</span>
@@ -73,7 +93,26 @@ const questions=[
 {subject:"Computing",q:"What device is used to type letters into a computer?",a:["Monitor","Keyboard","Speaker","Mouse"],correct:1},
 {subject:"Social Studies",q:"What is the capital city of Ghana?",a:["Kumasi","Tamale","Accra","Cape Coast"],correct:2}
 ];
+let activeQuestions = questions;
 
+function chooseSubject(subject){
+ activeQuestions = questions.filter(q => q.subject === subject);
+
+ if(activeQuestions.length === 0){
+  alert("Questions for this subject are coming soon!");
+  return;
+ }
+
+ index = 0;
+ correctCount = 0;
+ wrongCount = 0;
+
+ $("subjects").classList.add("hidden");
+ $("result").classList.add("hidden");
+ $("game").classList.remove("hidden");
+
+ loadQuestion();
+}
 let index=0;
 let correctCount=0;
 let wrongCount=0;
@@ -109,11 +148,11 @@ $("feedback").textContent="";
 $("next").disabled=true;
 $("number").textContent="Question "+(index+1)+" of 5";
 $("bar").style.width=(index/5*100)+"%";
-$("subject").textContent=questions[index].subject;
-$("question").textContent=questions[index].q;
+$("subject").textContent=activeQuestions[index].subject;
+$("question").textContent=activeQuestions[index].q;
 $("options").innerHTML="";
 
-questions[index].a.forEach((option,i)=>{
+activeQuestions[index].a.forEach((option,i)=>{
 const btn=document.createElement("button");
 btn.className="option";
 btn.textContent=String.fromCharCode(65+i)+". "+option;
@@ -127,7 +166,7 @@ function answer(choice){
 if(selected)return;
 selected=true;
 clearInterval(timer);
-const q=questions[index];
+const q=activeQuestions[index];
 const buttons=document.querySelectorAll(".option");
 
 buttons.forEach((b,i)=>{
