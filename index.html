@@ -57,12 +57,15 @@ document.querySelectorAll('.classes button').forEach(b=>b.classList.remove('sele
 button.classList.add('selected');
 }
 function startGame(){
-if(!selectedClass){alert('Please select your class first.');return;}
-if(selectedClass!=='Basic 4'){
-alert('This class will be available soon. Basic 4 is our first playable class!');
-return;
-}
-alert('Welcome to IILW Basic 4! Your learning game is coming next.');
+ if(!selectedClass){
+  alert('Please select your class first.');
+  return;
+ }
+ if(selectedClass!=='Basic 4'){
+  alert('This class will be available soon. Basic 4 is our first playable class!');
+  return;
+ }
+ window.location.href='game.html';
 }
 </script>
 </body>
