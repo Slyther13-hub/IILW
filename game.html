@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c54">
+<title>IILW Basic 4 Quiz</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;font-family:Arial,sans-serif;color:#172b46}
+header{background:#102c54;color:white;text-align:center;padding:20px}
+header h1{margin:0;font-size:30px;letter-spacing:3px}
+header p{color:#f5d36c;margin:7px}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:23px;border-radius:16px;box-shadow:0 5px 20px #0001}
+.info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{background:#e8f0fc;padding:9px;border-radius:8px;font-weight:bold}
+#timer{color:#d33}
+.progress{height:9px;background:#e5eaf2;border-radius:10px;margin:20px 0;overflow:hidden}
+#bar{height:100%;width:0;background:#16a36a;transition:width .3s}
+#question{font-size:21px;line-height:1.5;margin:25px 0}
+.option{display:block;width:100%;text-align:left;padding:15px;margin:10px 0;border:2px solid #dce5f1;background:white;color:#172b46;border-radius:10px;font-size:16px}
+.option:disabled{opacity:1}
+.option.correct{background:#e2f8e9;border-color:#16a36a}
+.option.wrong{background:#ffe7e7;border-color:#d33}
+button{cursor:pointer}
+#next{width:100%;padding:15px;background:#1267c5;color:white;border:0;border-radius:10px;font-weight:bold;font-size:16px;margin-top:15px}
+#next:disabled{opacity:.4;cursor:not-allowed}
+#feedback{min-height:24px;font-weight:bold;margin-top:15px}
+#result{text-align:center}
+.hidden{display:none}
+.small{color:#68788d;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>IILW</h1>
+<p>INVESTMENT IN LEARNING WEB</p>
+<strong>BASIC 4 • STAGE 1: VERY EASY</strong>
+</header>
+<main>
+<section class="card" id="game">
+<div class="info">
+<span class="tag" id="number">Question 1 of 5</span>
+<span class="tag">IQUE: <span id="ique">50</span></span>
+<span class="tag" id="timer">Time: 30s</span>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<h2 id="subject">Mixed Subjects</h2>
+<div id="question">Loading question...</div>
+<div id="options"></div>
+<div id="feedback"></div>
+<button id="next" disabled>Next Question</button>
+<p class="small">Choose your answer before the countdown ends.</p>
+</section>
+
+<section class="card hidden" id="result">
+<h2>Challenge Completed!</h2>
+<h1 id="score">0 / 5</h1>
+<p id="summary"></p>
+<h2 id="earned"></h2>
+<p id="finalIque"></p>
+<button id="again" style="background:#1267c5;color:white;border:0;border-radius:10px;padding:14px;width:100%">Play Again</button>
+<p><a href="index.html">Return to Home</a></p>
+</section>
+</main>
+<script>
+const questions=[
+{subject:"Mathematics",q:"What is 5 + 3?",a:["6","8","9","10"],correct:1},
+{subject:"English Language",q:"Which word is a noun?",a:["Run","Beautiful","Teacher","Quickly"],correct:2},
+{subject:"Science",q:"Which part of a plant absorbs water from the soil?",a:["Leaf","Flower","Root","Fruit"],correct:2},
+{subject:"Computing",q:"What device is used to type letters into a computer?",a:["Monitor","Keyboard","Speaker","Mouse"],correct:1},
+{subject:"Social Studies",q:"What is the capital city of Ghana?",a:["Kumasi","Tamale","Accra","Cape Coast"],correct:2}
+];
+
+let index=0;
+let correctCount=0;
+let wrongCount=0;
+let selected=false;
+let time=30;
+let timer;
+let ique=Number(localStorage.getItem("iilwIque")||50);
+
+const $=id=>document.getElementById(id);
+
+function updateIque(){
+$("ique").textContent=ique;
+localStorage.setItem("iilwIque",ique);
+}
+
+function startTimer(){
+clearInterval(timer);
+time=30;
+$("timer").textContent="Time: "+time+"s";
+timer=setInterval(()=>{
+time--;
+$("timer").textContent="Time: "+time+"s";
+if(time<=0){
+clearInterval(timer);
+if(!selected) answer(-1);
+}
+},1000);
+}
+
+function loadQuestion(){
+selected=false;
+$("feedback").textContent="";
+$("next").disabled=true;
+$("number").textContent="Question "+(index+1)+" of 5";
+$("bar").style.width=(index/5*100)+"%";
+$("subject").textContent=questions[index].subject;
+$("question").textContent=questions[index].q;
+$("options").innerHTML="";
+
+questions[index].a.forEach((option,i)=>{
+const btn=document.createElement("button");
+btn.className="option";
+btn.textContent=String.fromCharCode(65+i)+". "+option;
+btn.onclick=()=>answer(i);
+$("options").appendChild(btn);
+});
+startTimer();
+}
+
+function answer(choice){
+if(selected)return;
+selected=true;
+clearInterval(timer);
+const q=questions[index];
+const buttons=document.querySelectorAll(".option");
+
+buttons.forEach((b,i)=>{
+b.disabled=true;
+if(i===q.correct)b.classList.add("correct");
+if(i===choice && choice!==q.correct)b.classList.add("wrong");
+});
+
+if(choice===q.correct){
+correctCount++;
+$("feedback").textContent="Correct! Well done!";
+$("feedback").style.color="#168447";
+}else{
+wrongCount++;
+$("feedback").textContent=choice===-1?"Time is up!":"Incorrect. Keep learning!";
+$("feedback").style.color="#d33";
+}
+$("next").disabled=false;
+$("next").textContent=index===4?"See Results":"Next Question";
+}
+
+function showResult(){
+$("game").classList.add("hidden");
+$("result").classList.remove("hidden");
+
+let change=0;
+if(correctCount===5)change=10;
+else if(wrongCount>=2)change=-10;
+
+ique=Math.max(0,ique+change);
+updateIque();
+
+$("score").textContent=correctCount+" / 5";
+$("summary").textContent="Correct: "+correctCount+" | Wrong: "+wrongCount;
+$("earned").textContent=change>0?"+10 IQUE":change<0?"-10 IQUE":"No IQUE change";
+$("finalIque").textContent="Your IQUE balance: "+ique;
+}
+
+$("next").onclick=()=>{
+if(!selected)return;
+index++;
+if(index>=5){
+$("bar").style.width="100%";
+showResult();
+}else loadQuestion();
+};
+
+function restart(){
+index=0;
+correctCount=0;
+wrongCount=0;
+$("result").classList.add("hidden");
+$("game").classList.remove("hidden");
+$("next").textContent="Next Question";
+loadQuestion();
+}
+
+$("again").onclick=restart;
+updateIque();
+loadQuestion();
+</script>
+</body>
+</html>
