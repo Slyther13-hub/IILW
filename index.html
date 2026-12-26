@@ -1,1 +1,70 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102c54">
+<title>IILW - Investment In Learning Web</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6fc;color:#172b46}
+header{background:#102c54;color:white;text-align:center;padding:24px 15px}
+.logo{font-size:38px;font-weight:900;letter-spacing:4px}
+header p{color:#f5d36c;margin:8px 0}
+main{max-width:850px;margin:25px auto;padding:15px}
+.welcome{background:#fff;border-radius:18px;padding:30px 20px;text-align:center;box-shadow:0 5px 20px #0001}
+h1{color:#102c54}
+button{border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:bold;cursor:pointer;background:#1267c5;color:white}
+button:active{transform:scale(.98)}
+.classes{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.classes button{background:#fff;color:#102c54;border:2px solid #d8e4f4}
+.classes button.selected{background:#1267c5;color:white}
+.start{width:100%;margin-top:22px;background:#e5a817;color:#172b46}
+.note{color:#63748a;font-size:14px}
+footer{text-align:center;padding:25px;color:#718096}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">IILW</div>
+<p>INVESTMENT IN LEARNING WEB</p>
+<strong>Think • Learn • Challenge Yourself</strong>
+</header>
+<main>
+<section class="welcome">
+<h1>Welcome, Young Scholar!</h1>
+<p>Your learning adventure starts here.</p>
+<h3>Select Your Class</h3>
+<div class="classes">
+<button onclick="chooseClass(this,'Basic 4')">Basic 4</button>
+<button onclick="chooseClass(this,'Basic 5')">Basic 5</button>
+<button onclick="chooseClass(this,'Basic 6')">Basic 6</button>
+<button onclick="chooseClass(this,'JHS 1')">JHS 1</button>
+<button onclick="chooseClass(this,'JHS 2')">JHS 2</button>
+<button onclick="chooseClass(this,'JHS 3')">JHS 3</button>
+</div>
+<button class="start" onclick="startGame()">START LEARNING</button>
+<p class="note">Learn smart. Play smart. Grow your knowledge.</p>
+</section>
+</main>
+<footer>© 2026 IILW | Investment In Learning Web</footer>
+<script>
+let selectedClass='';
+function chooseClass(button,className){
+selectedClass=className;
+document.querySelectorAll('.classes button').forEach(b=>b.classList.remove('selected'));
+button.classList.add('selected');
+}
+function startGame(){
+if(!selectedClass){alert('Please select your class first.');return;}
+if(selectedClass!=='Basic 4'){
+alert('This class will be available soon. Basic 4 is our first playable class!');
+return;
+}
+alert('Welcome to IILW Basic 4! Your learning game is coming next.');
+}
+</script>
+</body>
+</html>
+
