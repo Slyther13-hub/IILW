@@ -146,8 +146,8 @@ function loadQuestion(){
 selected=false;
 $("feedback").textContent="";
 $("next").disabled=true;
-$("number").textContent="Question "+(index+1)+" of 5";
-$("bar").style.width=(index/5*100)+"%";
+$("number").textContent="Question "+(index+1)+" of "+activeQuestions.length;
+$("bar").style.width=(index/activeQuestions.length*100)+"%";
 $("subject").textContent=activeQuestions[index].subject;
 $("question").textContent=activeQuestions[index].q;
 $("options").innerHTML="";
@@ -185,7 +185,7 @@ $("feedback").textContent=choice===-1?"Time is up!":"Incorrect. Keep learning!";
 $("feedback").style.color="#d33";
 }
 $("next").disabled=false;
-$("next").textContent=index===4?"See Results":"Next Question";
+$("next").textContent=index===activeQuestions.length-1?"See Results":"Next Question";
 }
 
 function showResult(){
@@ -208,7 +208,7 @@ $("finalIque").textContent="Your IQUE balance: "+ique;
 $("next").onclick=()=>{
 if(!selected)return;
 index++;
-if(index>=5){
+if(index>=activeQuestions.length){
 $("bar").style.width="100%";
 showResult();
 }else loadQuestion();
