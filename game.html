@@ -230,7 +230,20 @@ const questions=[
 {subject:"RME",q:"Which of these shows love in a family?",a:["Caring for one another","Fighting always","Stealing","Telling lies"],correct:0},
 {subject:"RME",q:"Why should family members help one another?",a:["To promote love and unity","To create problems","To cause quarrels","To encourage laziness"],correct:0},
 ];
+questions.forEach(question => {
+  const answers = question.a.map((text, index) => ({
+    text,
+    correct: index === question.correct
+  }));
 
+  for (let i = answers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [answers[i], answers[j]] = [answers[j], answers[i]];
+  }
+
+  question.a = answers.map(answer => answer.text);
+  question.correct = answers.findIndex(answer => answer.correct);
+});
 let activeQuestions = questions;
 
 function chooseSubject(subject){
